@@ -3,6 +3,10 @@
 By Jerome Mack. Originally built as the final project for CS664 Artificial
 Intelligence, Boston University MS Applied Data Science.
 
+**Live demo: https://battleship-ai.onrender.com**
+(Free hosting, so the first visit after it has been idle takes about a minute
+to wake, then it is responsive.)
+
 An AI that plays Battleship using probabilistic reasoning under uncertainty,
 wrapped in a 3D browser game. The AI never sees the opponent's ships; it infers
 where they are by counting, after every shot, all the ways the remaining ships
@@ -16,11 +20,22 @@ probability heatmap that shows the AI's belief about where your ships are.
 - Reasoning and decision-making under uncertainty (belief over hidden state)
 - Comparison of three agent strategies of increasing sophistication
 - An agent that updates beliefs from percepts (hit / miss / sunk) and acts on them
+- A clean separation between a dependency-free AI engine and the web layer
+  built on top of it, with unit, integration, and HTTP tests
+
+## Tech stack
+
+- **AI + engine:** Python (standard library only), fully unit-tested
+- **Backend:** FastAPI, with input validation, per-session locking, session
+  eviction, and a health check
+- **Frontend:** Three.js 3D scene (CDN, no build step), Web Audio sound
+- **Benchmark:** 1000-game strategy comparison with matplotlib plots
+- **Deploy:** Docker + Render (free tier), auto-deploy on push
 
 ## Project layout
 
 ```
-CS664_Project_Mack_Jerome/
+battleship-ai/
 ├── battleship/              # Core AI + game engine (pure Python, no deps)
 │   ├── board.py             # Board, ship placement, hit/miss/sunk logic
 │   ├── ships.py             # Standard fleet (sizes 5,4,3,3,2)
@@ -54,7 +69,7 @@ CS664_Project_Mack_Jerome/
 
 ## Setup
 
-From inside the `CS664_Project_Mack_Jerome` folder:
+From inside the `battleship-ai` folder:
 
 ```bash
 # 1. Create and activate a virtual environment
