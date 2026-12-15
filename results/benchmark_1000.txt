@@ -1,0 +1,11 @@
+Running 1000 games per strategy (base seed 5049)...
+
+======================================================================
+Strategy          Mean  Median   Min   Max     Std
+======================================================================
+Random           95.18    97.0    69   100    4.86
+Hunt/Target      51.39    53.0    21    68    8.66
+Probability      45.99    45.0    25    70    9.02
+======================================================================
+Saved /Users/mackj1/Documents/BU-Applied-Data-Science/artificial-intelligence/CS664_Project_Mack_Jerome/benchmark/plots/shots_histogram.png
+Saved /Users/mackj1/Documents/BU-Applied-Data-Science/artificial-intelligence/CS664_Project_Mack_Jerome/benchmark/plots/mean_shots_bar.png

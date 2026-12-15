@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battleship AI (3D Probabilistic Targeting)</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="phase-placement">
+    <header>
+        <h1>BATTLESHIP&nbsp;AI</h1>
+        <p class="subtitle">Face Admiral Bayes, a probabilistic-targeting agent, on a 3D ocean (CS664 Project)</p>
+    </header>
+
+    <div class="controls">
+        <button id="new-game">New Game</button>
+
+        <label class="ctl setup-only">Difficulty
+            <select id="difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard" selected>Hard</option>
+            </select>
+        </label>
+
+        <label class="ctl setup-only">Mode
+            <select id="mode">
+                <option value="classic" selected>Classic</option>
+                <option value="salvo">Salvo</option>
+            </select>
+        </label>
+
+        <button id="spectate-btn" class="setup-only">Watch AI vs AI</button>
+
+        <label class="heatmap-toggle battle-only">
+            <input type="checkbox" id="show-heatmap"> Admiral Bayes' probability heatmap
+        </label>
+
+        <label class="heatmap-toggle">
+            <input type="checkbox" id="mute"> Mute sound
+        </label>
+
+        <span id="status" class="status">Place your fleet to begin</span>
+    </div>
+
+    <!-- Placement panel -->
+    <div id="placement-panel" class="side-panel placement-only">
+        <h3>Place your fleet</h3>
+        <ul id="ship-list"></ul>
+        <div class="placement-buttons">
+            <button id="rotate">Orientation: Horizontal</button>
+            <button id="auto-place">Auto-place</button>
+            <button id="confirm" disabled>Confirm &amp; Start</button>
+        </div>
+    </div>
+
+    <!-- Salvo fire button (battle controls row) -->
+    <div id="battle-panel" class="battle-only salvo-fire-row">
+        <button id="fire-salvo" class="salvo-only" disabled>Fire Salvo</button>
+    </div>
+
+    <!-- Spectator control bar -->
+    <div id="spectate-panel" class="side-panel spectate-only">
+        <h3>AI vs AI</h3>
+        <label class="ctl">Side A
+            <select id="diff-a">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard" selected>Hard</option>
+            </select>
+        </label>
+        <label class="ctl">Side B
+            <select id="diff-b">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+        </label>
+        <div class="placement-buttons">
+            <button id="spectate-start">Start</button>
+            <button id="spectate-pause">Pause</button>
+            <button id="spectate-step">Step</button>
+            <button id="spectate-exit">Exit</button>
+        </div>
+        <label class="ctl">Speed
+            <input type="range" id="spectate-speed" min="200" max="2000" step="100" value="700">
+        </label>
+    </div>
+
+    <!-- The 3D stage: fixed-size viewport. All HUD elements float ON TOP of
+         it (absolutely positioned) so they never reflow or push the board. -->
+    <div id="stage">
+        <div id="scene-container">
+            <div class="loading" id="loading">Loading 3D ocean...</div>
+        </div>
+
+        <!-- Top turn banner -->
+        <div id="turn-hud" class="hud-float turn-banner">-</div>
+
+        <!-- Fleet status: enemy top-left, you top-right -->
+        <div id="enemy-hud" class="hud-float fleet-tag fleet-enemy">Enemy fleet: -</div>
+        <div id="player-hud" class="hud-float fleet-tag fleet-player">Your fleet: -</div>
+
+        <!-- Shot log: floating panel, bottom-left, scrolls internally -->
+        <div class="hud-float log-float battle-only">
+            <div class="log-title">Shot Log</div>
+            <ul id="shot-log"></ul>
+        </div>
+
+        <!-- Admiral Bayes reasoning: floating panel, bottom-right, fixed size -->
+        <div id="ai-reasoning" class="hud-float reasoning-float battle-only">
+            <div class="log-title">Admiral Bayes is Thinking</div>
+            <div id="ai-reasoning-body">Fire a shot to see Admiral Bayes reason (Hard).</div>
+        </div>
+
+        <!-- Legend: floating bottom-center -->
+        <div class="hud-float legend">
+            <span><span class="sw hit"></span> Hit</span>
+            <span><span class="sw miss"></span> Miss</span>
+            <span><span class="sw sunk"></span> Sunk</span>
+            <span><span class="sw ship"></span> Ship</span>
+        </div>
+
+        <!-- End-of-game overlay (covers the stage) -->
+        <div id="end-screen" class="overlay hidden">
+            <div class="end-card">
+                <h2 id="end-title">Game Over</h2>
+                <table id="stats-table">
+                    <thead>
+                        <tr><th></th><th>You</th><th>Admiral Bayes</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Shots</td><td id="p-shots">0</td><td id="a-shots">0</td></tr>
+                        <tr><td>Hits</td><td id="p-hits">0</td><td id="a-hits">0</td></tr>
+                        <tr><td>Misses</td><td id="p-misses">0</td><td id="a-misses">0</td></tr>
+                        <tr><td>Accuracy</td><td id="p-acc">0%</td><td id="a-acc">0%</td></tr>
+                    </tbody>
+                </table>
+                <p id="record-line" class="record-line"></p>
+                <button id="play-again">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="info">
+        <h3>How Admiral Bayes works</h3>
+        <p>
+            Admiral Bayes never sees your ships. After every shot it counts all
+            legal placements of your remaining ships that are consistent with its
+            hits and misses. Cells covered by more placements are more likely to
+            hold a ship, so it fires at the highest-probability cell. Turn on the
+            heatmap (Hard difficulty) to watch this belief map update over your
+            own fleet: brighter tiles are where Admiral Bayes believes your ships
+            are hiding, so you can see its reasoning as it hunts you down.
+        </p>
+    </section>
+
+    <!-- Three.js + OrbitControls via import map (CDN, no build step) -->
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+    </script>
+    <script type="module" src="/static/game3d.js"></script>
+</body>
+</html>

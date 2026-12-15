@@ -1,0 +1,18 @@
+# Render.com blueprint for the Battleship AI web game.
+# Deploy: push this project to a GitHub repo, then in Render choose
+# "New +" -> "Blueprint" and point it at the repo. Render reads this file.
+#
+# Free tier note: the service sleeps after inactivity and wakes on the next
+# request (a few seconds cold start). That is fine for a portfolio demo.
+
+services:
+  - type: web
+    name: battleship-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.6"

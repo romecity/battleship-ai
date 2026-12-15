@@ -1,0 +1,4 @@
+Salvo vs Random       finished in 19 turns (seed 5049)
+Salvo vs Hunt/Target  finished in 16 turns (seed 5049)
+Salvo vs Probability  finished in 22 turns (seed 5049)
+All salvo-completion checks passed.

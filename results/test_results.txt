@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.1.1, pluggy-1.6.0 -- /Users/mackj1/Documents/BU-Applied-Data-Science/artificial-intelligence/CS664_Project_Mack_Jerome/../.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/mackj1/Documents/BU-Applied-Data-Science/artificial-intelligence
+configfile: pyproject.toml
+plugins: cov-7.1.0, anyio-4.15.1
+collecting ... collected 34 items
+
+tests/test_engine.py::test_fire_out_of_range PASSED                      [  2%]
+tests/test_engine.py::test_fire_in_range_ok PASSED                       [  5%]
+tests/test_engine.py::test_can_place_rejects_off_board_anchor PASSED     [  8%]
+tests/test_engine.py::test_place_player_ship_rejects_negative_coords PASSED [ 11%]
+tests/test_engine.py::test_empty_player_board PASSED                     [ 14%]
+tests/test_engine.py::test_default_constructor_places_both PASSED        [ 17%]
+tests/test_engine.py::test_seeded_layout_is_deterministic PASSED         [ 20%]
+tests/test_engine.py::test_seeded_layout_matches_pinned_baseline PASSED  [ 23%]
+tests/test_engine.py::test_place_player_ship_legal PASSED                [ 26%]
+tests/test_engine.py::test_place_player_ship_rejections PASSED           [ 29%]
+tests/test_engine.py::test_auto_place_after_partial PASSED               [ 32%]
+tests/test_engine.py::test_confirm_placement PASSED                      [ 35%]
+tests/test_engine.py::test_stats_all_zero_in_placement PASSED            [ 38%]
+tests/test_engine.py::test_stats_after_hand_played PASSED                [ 41%]
+tests/test_engine.py::test_make_ai_mapping PASSED                        [ 44%]
+tests/test_engine.py::test_player_salvo_resolves_batch PASSED            [ 47%]
+tests/test_engine.py::test_player_salvo_skips_in_batch_duplicate PASSED  [ 50%]
+tests/test_engine.py::test_salvo_size_shrinks_as_ships_sink PASSED       [ 52%]
+tests/test_engine.py::test_salvo_quota_capped_by_untried_cells PASSED    [ 55%]
+tests/test_engine.py::test_ai_salvo_probability_picks_top_density PASSED [ 58%]
+tests/test_engine.py::test_ai_salvo_hunt_target_distinct_and_clean PASSED [ 61%]
+tests/test_engine.py::test_ai_salvo_random_distinct_and_clean PASSED     [ 64%]
+tests/test_engine.py::test_ai_vs_ai_step_fires_and_records PASSED        [ 67%]
+tests/test_engine.py::test_ai_vs_ai_step_sets_winner PASSED              [ 70%]
+tests/test_salvo_completion.py::test_salvo_completes_random PASSED       [ 73%]
+tests/test_salvo_completion.py::test_salvo_completes_hunt_target PASSED  [ 76%]
+tests/test_salvo_completion.py::test_salvo_completes_probability PASSED  [ 79%]
+tests/test_salvo_completion.py::test_salvo_quota_never_exceeds_targets_many_seeds PASSED [ 82%]
+tests/test_session.py::test_size_cap_drops_oldest PASSED                 [ 85%]
+tests/test_session.py::test_idle_expiry PASSED                           [ 88%]
+tests/test_session.py::test_fresh_game_survives_eviction PASSED          [ 91%]
+tests/test_session.py::test_idle_entry_not_revived_by_get PASSED         [ 94%]
+tests/test_session.py::test_ids_are_high_entropy_and_unique PASSED       [ 97%]
+tests/test_session.py::test_entry_has_per_session_lock PASSED            [100%]
+
+============================== 34 passed in 0.26s ==============================

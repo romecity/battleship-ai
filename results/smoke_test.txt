@@ -1,0 +1,3 @@
+Random         finished in 98 shots (seed 5049)
+Hunt/Target    finished in 40 shots (seed 5049)
+Probability    finished in 59 shots (seed 5049)

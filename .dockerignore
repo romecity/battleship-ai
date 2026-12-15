@@ -1,0 +1,15 @@
+.git
+.gitignore
+.venv
+__pycache__
+**/__pycache__
+*.pyc
+.kiro
+.agents
+.DS_Store
+build_doc.py
+build_pdf.py
+CS664_Project_Mack_Jerome.html
+*.md
+results
+tests
